@@ -1,0 +1,17 @@
+{
+  "name": "prompt-manager",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A browser extension for managing and quickly inserting prompts",
+  "scripts": {
+    "dev": "npm run copy-manifest && vite build --watch --mode development",
+    "build": "npm run copy-manifest && vite build",
+    "copy-manifest": "node scripts/copy-manifest.js",
+    "serve": "vite preview"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.254",
+    "typescript": "^5.9.2",
+    "vite": "^5.0.0"
+  }
+}

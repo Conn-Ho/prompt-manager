@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Prompt Manager</title>
+  <link rel="stylesheet" href="./popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1 class="title">Prompt Manager</h1>
+      <button class="btn btn-primary" id="addPromptBtn">+ Add</button>
+    </div>
+    
+    <input type="text" class="search-box" id="searchInput" placeholder="Search prompts...">
+    
+    <div class="prompts-list" id="promptsList">
+      <div class="empty-state" id="emptyState">
+        <p>No prompts yet. Click "Add" to create your first prompt.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Prompt Modal -->
+  <div class="modal hidden" id="promptModal">
+    <div class="modal-content">
+      <h2 id="modalTitle">Add Prompt</h2>
+      <form id="promptForm">
+        <div class="form-group">
+          <label class="form-label" for="promptTitle">Title</label>
+          <input type="text" class="form-input" id="promptTitle" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="promptContent">Content</label>
+          <textarea class="form-textarea" id="promptContent" required placeholder="Enter your prompt here. Use {{variable}} for dynamic content."></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="promptCategory">Category</label>
+          <input type="text" class="form-input" id="promptCategory" placeholder="Optional">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="promptTags">Tags</label>
+          <input type="text" class="form-input" id="promptTags" placeholder="Separate tags with commas">
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./popup.ts"></script>
+</body>
+</html>
